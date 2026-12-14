@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10211c">
+  <meta name="description" content="Agay is an animation creator and tools builder from Indonesia. Daily animated stories, practical web apps, and automation for creative workflows.">
+  <title>Agay — Animation Creator &amp; Tools Builder</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #10211c;
+      --bg-soft: #142a22;
+      --surface: #192e26;
+      --surface-2: #1e362c;
+      --text: #edf2e8;
+      --muted: #aab9aa;
+      --accent: #b8d887;
+      --accent-2: #7fd1c0;
+      --line: #31463b;
+      --radius: 1rem;
+      --space: clamp(1rem, 4vw, 3rem);
+      --max-width: 68rem;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background:
+        radial-gradient(60rem 30rem at 85% -10%, rgba(127, 209, 192, .14), transparent 60%),
+        radial-gradient(50rem 26rem at -10% 30%, rgba(184, 216, 135, .10), transparent 60%),
+        var(--bg);
+      color: var(--text);
+      font: 1rem/1.65 system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+    a { color: var(--accent); }
+    a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 4px; }
+    .wrap { width: min(100% - 2 * var(--space), var(--max-width)); margin-inline: auto; }
+    section { padding-block: clamp(3.5rem, 9vw, 6.5rem); }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 { max-width: 13ch; font-size: clamp(2.8rem, 8vw, 5.6rem); line-height: 1.02; letter-spacing: -.02em; }
+    h2 { font-size: clamp(1.9rem, 4.5vw, 3rem); line-height: 1.12; letter-spacing: -.01em; }
+    h3 { font-size: 1.25rem; margin-bottom: .5rem; }
+    .eyebrow { color: var(--accent); letter-spacing: .14em; text-transform: uppercase; font-size: .8rem; font-weight: 700; }
+    .intro { max-width: 44rem; color: var(--muted); font-size: 1.15rem; }
+
+    .site-header {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(16, 33, 28, .88); backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding-block: 1rem; }
+    .brand { font-weight: 800; font-size: 1.15rem; color: var(--text); text-decoration: none; }
+    .brand span { color: var(--accent); }
+    .nav ul { display: flex; flex-wrap: wrap; gap: 1.25rem; padding: 0; margin: 0; list-style: none; }
+    .nav ul a { color: var(--muted); text-decoration: none; }
+    .nav ul a:hover { color: var(--text); }
+
+    .hero { min-height: 78vh; display: grid; align-content: center; padding-block: clamp(4rem, 10vw, 7rem); }
+    .hero .role { color: var(--accent-2); font-weight: 700; letter-spacing: .04em; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: .85rem; margin-top: 1.75rem; }
+    .button {
+      display: inline-block; padding: .75rem 1.3rem; border: 1px solid var(--accent);
+      border-radius: 999px; text-decoration: none; font-weight: 700; color: var(--accent);
+    }
+    .button.primary { background: var(--accent); color: #10211c; }
+    .button:hover { filter: brightness(1.08); }
+    .hero-note { margin-top: 2.5rem; color: var(--muted); font-size: .95rem; }
+    .hero-note strong { color: var(--text); }
+
+    .about-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: 2rem; align-items: start; }
+    .about-grid p { color: var(--muted); }
+    .about-grid p strong { color: var(--text); }
+
+    .project-grid {
+      display: grid; gap: 1rem; margin-top: 2rem;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+    }
+    .card {
+      padding: 1.6rem; background: linear-gradient(160deg, var(--surface-2), var(--surface));
+      border: 1px solid var(--line); border-radius: var(--radius);
+      display: flex; flex-direction: column; gap: .35rem;
+    }
+    .card .tag {
+      align-self: flex-start; font-size: .72rem; font-weight: 800; letter-spacing: .1em;
+      text-transform: uppercase; color: var(--accent-2);
+      border: 1px solid var(--line); border-radius: 999px; padding: .2rem .65rem; margin-bottom: .6rem;
+    }
+    .card p { color: var(--muted); flex: 1; }
+    .card .stack { color: var(--muted); font-size: .88rem; }
+    .card .stack strong { color: var(--text); font-weight: 600; }
+
+    .skills { display: flex; flex-wrap: wrap; gap: .65rem; padding: 0; margin: 1.5rem 0 0; list-style: none; }
+    .skills li { padding: .45rem .85rem; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); background: var(--bg-soft); }
+
+    .contact-box {
+      background: linear-gradient(160deg, var(--surface-2), var(--surface));
+      border: 1px solid var(--line); border-radius: var(--radius); padding: clamp(1.6rem, 4vw, 2.6rem);
+    }
+    .contact-box p { color: var(--muted); max-width: 40rem; }
+    .contact-links { display: flex; flex-wrap: wrap; gap: .85rem; padding: 0; margin: 1.25rem 0 0; list-style: none; }
+
+    footer { padding-block: 2rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .92rem; }
+    .footer-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; }
+
+    .js [data-reveal] { opacity: 0; transform: translateY(1rem); transition: opacity .55s ease, transform .55s ease; }
+    .js [data-reveal].is-visible { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav wrap" aria-label="Main navigation">
+      <a class="brand" href="#home">Agay<span>.</span></a>
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#work">Work</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero wrap" id="home" data-reveal>
+      <p class="role">Animation Creator · Tools Builder · Indonesia</p>
+      <h1>Stories in motion. Tools that help.</h1>
+      <p class="intro">
+        I am Agay. I create a daily animated fantasy series and build small, practical
+        tools that make creative work easier to keep up with, from streak trackers to
+        automated video quality checks.
+      </p>
+      <div class="hero-actions">
+        <a class="button primary" href="#work">Explore my work</a>
+        <a class="button" href="#contact">Get in touch</a>
+      </div>
+      <p class="hero-note"><strong>Currently:</strong> publishing new animated episodes every day and shipping small tools along the way.</p>
+    </section>
+
+    <section class="wrap" id="about" data-reveal>
+      <p class="eyebrow">About</p>
+      <h2>Creative craft, useful tools.</h2>
+      <div class="about-grid">
+        <p>
+          My main stage is <strong>Luma Forest Tales</strong>, a daily animated series about
+          Lyra, Pico, and Bram guarding the last portal in a magical forest. Writing,
+          directing, and publishing an episode every single day taught me consistency
+          the hard way, and it is still the project I care about most.
+        </p>
+        <p>
+          Alongside the series, I build <strong>small tools for real problems</strong>:
+          keeping daily streaks alive, tracking deadlines before they bite, and checking
+          video files automatically before they go out. If a task repeats every day,
+          I would rather build a tool for it than keep doing it by hand.
+        </p>
+      </div>
+    </section>
+
+    <section class="wrap" id="work">
+      <p class="eyebrow">Selected work</p>
+      <h2>Projects</h2>
+      <div class="project-grid">
+        <article class="card" data-reveal>
+          <span class="tag">Animated series</span>
+          <h3>Luma Forest Tales</h3>
+          <p>
+            A daily short-form animated fantasy series. Lyra the violet-haired sorceress,
+            Pico the little teal dragon, and Bram the rune-axe dwarf guard the last portal
+            in the Luma Forest, one new episode every day.
+          </p>
+          <p class="stack"><strong>Focus:</strong> storytelling, character consistency, daily publishing</p>
+        </article>
+
+        <article class="card" data-reveal>
+          <span class="tag">Web app</span>
+          <h3>StreakGuard</h3>
+          <p>
+            A single-file web app for tracking daily check-in streaks. It highlights streaks
+            that are at risk today, keeps a best-streak record, and backs up your data with
+            export and import, all stored locally in your browser.
+          </p>
+          <p class="stack"><strong>Built with:</strong> HTML, CSS, vanilla JavaScript</p>
+        </article>
+
+        <article class="card" data-reveal>
+          <span class="tag">CLI tool</span>
+          <h3>Bounty Radar</h3>
+          <p>
+            A command-line tracker for deadlines and daily obligations. It flags items that
+            are overdue, due within 24 hours, or at risk of breaking a streak, so nothing
+            quietly slips past.
+          </p>
+          <p class="stack"><strong>Built with:</strong> Python, standard library only, automated tests</p>
+        </article>
+
+        <article class="card" data-reveal>
+          <span class="tag">Automation</span>
+          <h3>Luma QC</h3>
+          <p>
+            An automated quality check for vertical episode videos. It verifies duration,
+            resolution, and that sound is present at the start, middle, and end, then extracts
+            subtitle frames for a final visual check before upload.
+          </p>
+          <p class="stack"><strong>Built with:</strong> Python, ffprobe, ffmpeg</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="wrap" id="skills" data-reveal>
+      <p class="eyebrow">Skills</p>
+      <h2>What I work with</h2>
+      <ul class="skills">
+        <li>Animated storytelling</li>
+        <li>Short-form video</li>
+        <li>Character consistency</li>
+        <li>Python</li>
+        <li>JavaScript</li>
+        <li>Web apps</li>
+        <li>CLI tools</li>
+        <li>ffmpeg automation</li>
+        <li>Workflow automation</li>
+      </ul>
+    </section>
+
+    <section class="wrap" id="contact" data-reveal>
+      <div class="contact-box">
+        <p class="eyebrow">Contact</p>
+        <h2>Let&rsquo;s make something.</h2>
+        <p>
+          Follow the daily episodes, or reach out if you have a project, a collaboration
+          idea, or a repetitive task that deserves its own tool. The fastest way to find
+          me is on Instagram or X.
+        </p>
+        <ul class="contact-links">
+          <li><a class="button primary" href="https://www.instagram.com/agay_gober/" target="_blank" rel="noopener">Instagram @agay_gober</a></li>
+          <li><a class="button" href="https://x.com/NandenAyuni" target="_blank" rel="noopener">X @NandenAyuni</a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-row">
+      <span>&copy; <span id="year">2026</span> Agay. Animation creator and tools builder from Indonesia.</span>
+      <span>Luma Forest Tales, new episode every day.</span>
+    </div>
+  </footer>
+
+  <script>
+    document.documentElement.classList.add("js");
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    var revealItems = document.querySelectorAll("[data-reveal]");
+    if ("IntersectionObserver" in window) {
+      var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      revealItems.forEach(function (item) { observer.observe(item); });
+    } else {
+      revealItems.forEach(function (item) { item.classList.add("is-visible"); });
+    }
+  </script>
+</body>
+</html>
